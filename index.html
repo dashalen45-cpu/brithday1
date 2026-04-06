@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Birthday Quest Online</title>
+    <style>
+        body { margin: 0; background: #87CEEB; overflow: hidden; font-family: 'Arial', sans-serif; }
+        
+        /* Сходинки */
+        .platform {
+            position: absolute;
+            width: 120px; height: 20px;
+            background: #FFD700; border-radius: 10px;
+            box-shadow: 0 5px 0 #DAA520;
+        }
+
+        /* Персонаж */
+        #player {
+            position: absolute;
+            width: 80px; height: 80px;
+            bottom: 20px; left: 20px;
+            transition: all 0.4s cubic-bezier(0.5, 1.5, 0.5, 1);
+            cursor: pointer;
+            z-index: 100;
+        }
+
+        #player img { width: 100%; animation: wobble 2s infinite; }
+
+        @keyframes wobble {
+            0%, 100% { transform: rotate(-5deg); }
+            50% { transform: rotate(5deg); }
+        }
+
+        /* Коробка */
+        #gift {
+            position: absolute;
+            width: 70px; cursor: pointer;
+            display: none; /* З'явиться в кінці */
+        }
+    </style>
+</head>
+<body>
+
+    <div id="player" onclick="makeStep()">
+        <img id="face" src="hero_closed.png">
+    </div>
+
+    <div class="platform" style="bottom: 120px; left: 150px;"></div>
+    <div class="platform" style="bottom: 240px; left: 50px;"></div>
+    <div class="platform" style="bottom: 360px; left: 180px;"></div>
+
+    <img id="gift" src="box.png" style="bottom: 400px; left: 200px;" onclick="finish()">
+
+    <script>
+        let step = 0;
+        const player = document.getElementById('player');
+        const face = document.getElementById('face');
+        const gift = document.getElementById('gift');
+
+        const coords = [
+            {b: 140, l: 170}, // Сходинка 1
+            {b: 260, l: 70},  // Сходинка 2
+            {b: 380, l: 200}  // Фінальна сходинка
+        ];
+
+        function makeStep() {
+            if (step < coords.length) {
+                // Рух персонажа
+                player.style.bottom = coords[step].b + "px";
+                player.style.left = coords[step].l + "px";
+
+                // Відкриваємо рот
+                face.src = "hero_open.png";
+                setTimeout(() => { face.src = "hero_closed.png"; }, 300);
+
+                step++;
+
+                // Якщо дійшли до кінця, показуємо коробку
+                if (step === coords.length) {
+                    gift.style.display = "block";
+                }
+            }
+        }
+
+        function finish() {
+            alert("УРА! Твій подарунок чекає на тебе!");
+            window.location.href = "https://t.me/your_link"; // Посилання на твій сюрприз
+        }
+    </script>
+</body>
+</html>
